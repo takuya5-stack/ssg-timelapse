@@ -4,337 +4,441 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>タイムラプス勉強法 | 個別指導塾SSG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --brand: #ff7b2c;
+      --brand-dark: #f4610a;
+      --brand-soft: #fff4ec;
+      --ink: #1c1c28;
+      --muted: #6b6b76;
+      --line: #efe9e3;
+      --bg: #faf7f4;
+      --radius: 18px;
+      --shadow: 0 10px 30px -12px rgba(28,28,40,0.18);
+      --shadow-sm: 0 4px 14px -8px rgba(28,28,40,0.22);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html { -webkit-text-size-adjust: 100%; }
 
     body {
-      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
-      background: #fff;
-      color: #333;
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 24px 20px 48px;
+      font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 600px at 100% -10%, #ffe9dc 0%, rgba(255,233,220,0) 55%),
+        radial-gradient(900px 500px at -10% 0%, #fff2e0 0%, rgba(255,242,224,0) 50%),
+        var(--bg);
+      line-height: 1.7;
+      letter-spacing: 0.01em;
+      padding: clamp(14px, 4vw, 28px);
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* ヘッダー */
-    .header {
-      background: #ff7b2c;
-      color: #fff;
-      border-radius: 12px;
-      padding: 20px 24px;
-      margin-bottom: 24px;
+    .wrap {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ===== ヘッダー / ヒーロー ===== */
+    .hero {
       position: relative;
       overflow: hidden;
+      border-radius: 24px;
+      padding: clamp(26px, 7vw, 40px) clamp(22px, 6vw, 34px);
+      color: #fff;
+      background: linear-gradient(135deg, #ff8a3d 0%, #ff6a1f 55%, #f4540a 100%);
+      box-shadow: var(--shadow);
     }
-    .header::after {
+    .hero::before,
+    .hero::after {
       content: "";
       position: absolute;
-      right: -20px; top: -20px;
-      width: 120px; height: 120px;
-      background: rgba(255,255,255,0.1);
       border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      pointer-events: none;
     }
-    .header .label {
-      font-size: 12px;
-      background: #fff;
-      color: #ff7b2c;
+    .hero::before { width: 180px; height: 180px; top: -70px; right: -50px; }
+    .hero::after  { width: 120px; height: 120px; bottom: -60px; left: -30px; background: rgba(255,255,255,0.08); }
+    .hero .tag {
       display: inline-block;
-      padding: 2px 10px;
-      border-radius: 20px;
-      font-weight: bold;
-      margin-bottom: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      background: rgba(255,255,255,0.92);
+      color: var(--brand-dark);
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 16px;
     }
-    .header h1 {
-      font-size: 26px;
+    .hero h1 {
+      font-size: clamp(26px, 8vw, 36px);
       font-weight: 900;
-      line-height: 1.3;
-      letter-spacing: 0.02em;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
     }
-    .header h1 span {
-      font-size: 14px;
-      font-weight: normal;
+    .hero .sub {
       display: block;
-      margin-top: 4px;
-      opacity: 0.9;
+      margin-top: 10px;
+      font-size: clamp(12px, 3.6vw, 14px);
+      font-weight: 500;
+      opacity: 0.92;
     }
 
-    /* 意欲づけ */
-    .motivation {
-      background: #fff8f2;
-      border-left: 4px solid #ff7b2c;
-      padding: 16px 20px;
-      border-radius: 0 8px 8px 0;
-      margin-bottom: 24px;
-      line-height: 1.8;
-      font-size: 14px;
+    /* ===== リード文 ===== */
+    .lead {
+      position: relative;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(18px, 5vw, 24px);
+      margin-top: 18px;
+      box-shadow: var(--shadow-sm);
+      font-size: clamp(13px, 3.7vw, 14.5px);
+      line-height: 1.9;
     }
-    .motivation strong {
+    .lead strong {
       display: block;
-      font-size: 15px;
-      color: #ff7b2c;
-      margin-bottom: 6px;
+      font-size: clamp(14px, 4vw, 16px);
+      font-weight: 900;
+      color: var(--brand-dark);
+      margin-bottom: 10px;
+      line-height: 1.6;
     }
 
-    /* セクション */
-    .section {
-      margin-bottom: 20px;
-    }
-    .section-title {
+    /* ===== 実施時期 バナー ===== */
+    .period {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .step-badge {
-      background: #ff7b2c;
+      gap: 14px;
+      margin-top: 18px;
+      background: var(--ink);
       color: #fff;
-      font-size: 13px;
-      font-weight: bold;
-      width: 32px; height: 32px;
-      border-radius: 50%;
+      border-radius: var(--radius);
+      padding: clamp(14px, 4.5vw, 18px) clamp(18px, 5vw, 22px);
+      box-shadow: var(--shadow-sm);
+    }
+    .period .ic { font-size: 24px; flex-shrink: 0; }
+    .period .txt { font-size: clamp(12px, 3.4vw, 13.5px); color: #d7d7df; }
+    .period .txt b {
+      display: block;
+      font-size: clamp(15px, 4.6vw, 18px);
+      font-weight: 900;
+      color: #ffd94a;
+      letter-spacing: 0.01em;
+    }
+
+    /* ===== ステップ ===== */
+    .steps {
+      margin-top: 26px;
+      position: relative;
+    }
+    .steps-head {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--brand);
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .step {
+      position: relative;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(18px, 5vw, 24px);
+      box-shadow: var(--shadow-sm);
+    }
+    .step + .step { margin-top: 30px; }
+    /* つなぎ線 */
+    .step + .step::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -30px;
+      width: 2px;
+      height: 30px;
+      background: linear-gradient(var(--brand), rgba(255,123,44,0.15));
+      transform: translateX(-50%);
+    }
+    .step-top {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      flex-shrink: 0;
+      width: 42px; height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff8a3d, #f4610a);
+      color: #fff;
+      font-size: 19px;
+      font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      box-shadow: 0 6px 14px -6px rgba(244,97,10,0.7);
     }
-    .section-title h2 {
-      font-size: 17px;
+    .step-top h2 {
+      font-size: clamp(16px, 4.6vw, 18px);
       font-weight: 800;
-      color: #222;
+      line-height: 1.4;
     }
+    .step ul { list-style: none; }
+    .step ul li {
+      position: relative;
+      padding: 7px 0 7px 22px;
+      font-size: clamp(13px, 3.7vw, 14.5px);
+      line-height: 1.7;
+    }
+    .step ul li::before {
+      content: "";
+      position: absolute;
+      left: 4px; top: 15px;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--brand);
+    }
+    .step ul li strong { color: var(--brand-dark); font-weight: 700; }
 
-    .card {
-      background: #fafafa;
-      border: 1px solid #ebebeb;
-      border-radius: 10px;
-      padding: 16px 18px;
-    }
-    .card ul {
-      list-style: none;
-      padding: 0;
-    }
-    .card ul li {
-      padding: 6px 0;
-      font-size: 14px;
-      line-height: 1.6;
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
-    .card ul li::before {
-      content: "・";
-      color: #ff7b2c;
-      font-weight: bold;
-      flex-shrink: 0;
-    }
-
-    /* 撮影ポイント強調 */
-    .point-box {
-      background: #222;
+    /* 強調ボックス */
+    .point {
+      margin-top: 14px;
+      background: var(--ink);
       color: #fff;
       text-align: center;
-      padding: 14px;
-      border-radius: 8px;
-      font-size: 18px;
+      padding: 15px;
+      border-radius: 14px;
+      font-size: clamp(15px, 4.6vw, 18px);
       font-weight: 900;
-      margin-top: 12px;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.03em;
     }
-    .point-box span {
-      color: #ffd94a;
-    }
+    .point b { color: #ffd94a; }
 
     /* 注意 */
     .alert {
-      background: #fff3cd;
-      border: 1px solid #ffc107;
-      border-radius: 8px;
-      padding: 10px 14px;
-      font-size: 13px;
-      margin-top: 10px;
-      line-height: 1.6;
-    }
-    .alert::before {
-      content: "⚠ ";
-      font-weight: bold;
-    }
-
-    /* 報告例 */
-    .example {
-      background: #e8f5e9;
-      border-radius: 8px;
-      padding: 12px 16px;
-      font-size: 13px;
-      margin-top: 10px;
-      line-height: 1.7;
-    }
-    .example .label {
-      font-size: 11px;
-      color: #388e3c;
-      font-weight: bold;
-      margin-bottom: 4px;
-    }
-
-    /* 参加方法 */
-    .join-box {
-      background: linear-gradient(135deg, #ff7b2c 0%, #ff9a5c 100%);
-      color: #fff;
+      display: flex;
+      gap: 9px;
+      margin-top: 14px;
+      background: #fff8e6;
+      border: 1px solid #ffe08a;
       border-radius: 12px;
-      padding: 20px 24px;
-      margin-bottom: 24px;
-      text-align: center;
+      padding: 11px 14px;
+      font-size: clamp(12px, 3.3vw, 13px);
+      line-height: 1.65;
+      color: #8a6400;
     }
-    .join-box h2 {
-      font-size: 18px;
+    .alert .ic { flex-shrink: 0; }
+
+    /* 投稿例 */
+    .example {
+      margin-top: 14px;
+      background: #eaf7ec;
+      border: 1px solid #c5e8cb;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: clamp(12px, 3.4vw, 13.5px);
+      line-height: 1.75;
+      color: #2f6f3a;
+    }
+    .example .l {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #fff;
+      background: #43a047;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    /* ===== 参加CTA ===== */
+    .cta {
+      position: relative;
+      overflow: hidden;
+      margin-top: 28px;
+      text-align: center;
+      border-radius: 24px;
+      padding: clamp(26px, 7vw, 36px) clamp(20px, 6vw, 30px);
+      color: #fff;
+      background: linear-gradient(135deg, #ff8a3d 0%, #f4540a 100%);
+      box-shadow: var(--shadow);
+    }
+    .cta::after {
+      content: "";
+      position: absolute;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      top: -60px; left: -40px;
+      pointer-events: none;
+    }
+    .cta h2 {
+      font-size: clamp(18px, 5.4vw, 22px);
       font-weight: 900;
       margin-bottom: 10px;
     }
-    .join-box p {
-      font-size: 13px;
-      line-height: 1.7;
-      opacity: 0.95;
+    .cta p {
+      font-size: clamp(12px, 3.5vw, 13.5px);
+      line-height: 1.8;
+      opacity: 0.96;
+      position: relative;
     }
-    .join-box .name-rule {
-      background: rgba(255,255,255,0.2);
-      border-radius: 6px;
-      padding: 8px 14px;
-      margin-top: 10px;
-      font-size: 13px;
-      font-weight: bold;
+    .cta .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 18px 0 6px;
+      background: #06c755;
+      color: #fff;
+      font-weight: 700;
+      font-size: clamp(14px, 4.2vw, 16px);
+      padding: 14px 30px;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 12px 24px -10px rgba(6,199,85,0.9);
+      transition: transform .15s ease, box-shadow .15s ease;
     }
+    .cta .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 28px -10px rgba(6,199,85,0.95); }
+    .cta .btn:active { transform: translateY(0); }
+    .name-rule {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 12px;
+      padding: 10px 16px;
+      margin-top: 12px;
+      font-size: clamp(12px, 3.4vw, 13px);
+      font-weight: 500;
+    }
+    .name-rule b { font-weight: 900; }
 
-    /* フッター */
+    /* ===== フッター ===== */
     footer {
       text-align: center;
+      margin-top: 30px;
+      padding-bottom: 6px;
+      color: var(--muted);
       font-size: 12px;
-      color: #aaa;
-      margin-top: 32px;
     }
     footer strong {
       display: block;
       font-size: 14px;
-      color: #555;
+      font-weight: 800;
+      color: var(--ink);
       margin-bottom: 4px;
-    }
-
-    /* 区切り線 */
-    hr {
-      border: none;
-      border-top: 2px dashed #f0e0d6;
-      margin: 24px 0;
     }
   </style>
 </head>
 <body>
+  <div class="wrap">
 
-  <!-- ヘッダー -->
-  <div class="header">
-    <div class="label">保護者・生徒のみなさんへ</div>
-    <h1>
-      タイムラプス勉強法
-      <span>〜 家でも、本気になれる仕組み 〜</span>
-    </h1>
-  </div>
+    <!-- ヒーロー -->
+    <header class="hero">
+      <span class="tag">保護者・生徒のみなさんへ</span>
+      <h1>
+        タイムラプス勉強法
+        <span class="sub">〜 家でも、本気になれる仕組み 〜</span>
+      </h1>
+    </header>
 
-  <!-- 意欲づけ -->
-  <div class="motivation">
-    <strong>定期テストの結果を左右するのは、塾での勉強時間だけではない！</strong>
-    家でも集中して勉強するには「仕組み」が大事です。<br>
-    みんなの頑張りを共有することで、お互いに刺激し合い、もっと頑張れる！<br>
-    SSG生として、自宅でもしっかり勉強できるように<br>
-    タイムラプス勉強をどんどん活用していきましょう🔥
-  </div>
-
-  <!-- 実施期間 -->
-  <div class="section">
-    <div class="section-title">
-      <div class="step-badge">📅</div>
-      <h2>実施時期</h2>
+    <!-- リード -->
+    <div class="lead">
+      <strong>定期テストの結果を左右するのは、塾での勉強時間だけではない！</strong>
+      家でも集中して勉強するには「仕組み」が大事です。みんなの頑張りを共有することで、お互いに刺激し合い、もっと頑張れる！SSG生として、自宅でもしっかり勉強できるようにタイムラプス勉強をどんどん活用していきましょう🔥
     </div>
-    <div class="card">
-      <ul>
-        <li>定期テスト <strong>2週間前〜テスト最終日</strong></li>
-      </ul>
-    </div>
-  </div>
 
-  <hr>
-
-  <!-- STEP1 -->
-  <div class="section">
-    <div class="section-title">
-      <div class="step-badge">1</div>
-      <h2>勉強する環境を整えよう</h2>
+    <!-- 実施時期 -->
+    <div class="period">
+      <span class="ic">📅</span>
+      <span class="txt">
+        実施時期
+        <b>定期テスト 2週間前 〜 テスト最終日</b>
+      </span>
     </div>
-    <div class="card">
-      <ul>
-        <li>テキスト・ノートを用意する</li>
-        <li>時計を見えるところに置く</li>
-        <li>スマホ（撮影用）を用意する</li>
-      </ul>
-      <div class="alert">
-        Androidの場合はタイムラプス撮影アプリ（無料）が必要です
+
+    <!-- ステップ -->
+    <section class="steps">
+      <div class="steps-head">― やり方は カンタン 3ステップ ―</div>
+
+      <!-- STEP1 -->
+      <div class="step">
+        <div class="step-top">
+          <div class="badge">1</div>
+          <h2>勉強する環境を整えよう</h2>
+        </div>
+        <ul>
+          <li>テキスト・ノートを用意する</li>
+          <li>時計を見えるところに置く</li>
+          <li>スマホ（撮影用）を用意する</li>
+        </ul>
+        <div class="alert">
+          <span class="ic">⚠️</span>
+          <span>Androidの場合はタイムラプス撮影アプリ（無料）が必要です</span>
+        </div>
       </div>
-    </div>
-  </div>
 
-  <!-- STEP2 -->
-  <div class="section">
-    <div class="section-title">
-      <div class="step-badge">2</div>
-      <h2>タイムラプスで撮影しよう</h2>
-    </div>
-    <div class="card">
-      <ul>
-        <li>スマホのカメラを<strong>タイムラプスモード</strong>に設定</li>
-        <li>「手元＋時計」が映るようにセットする</li>
-        <li>スマホは<strong>画面を外側に向けて</strong>置く（通知が目に入らないように）</li>
-        <li>勉強中はそのまま撮影し続ける</li>
-      </ul>
-      <div class="point-box">
-        「<span>手元</span>」 ＋ 「<span>時計</span>」を映すこと！
+      <!-- STEP2 -->
+      <div class="step">
+        <div class="step-top">
+          <div class="badge">2</div>
+          <h2>タイムラプスで撮影しよう</h2>
+        </div>
+        <ul>
+          <li>スマホのカメラを<strong>タイムラプスモード</strong>に設定</li>
+          <li>「手元＋時計」が映るようにセットする</li>
+          <li>スマホは<strong>画面を外側に向けて</strong>置く（通知が目に入らないように）</li>
+          <li>勉強中はそのまま撮影し続ける</li>
+        </ul>
+        <div class="point">
+          「<b>手元</b>」＋「<b>時計</b>」を映すこと！
+        </div>
       </div>
-    </div>
-  </div>
 
-  <!-- STEP3 -->
-  <div class="section">
-    <div class="section-title">
-      <div class="step-badge">3</div>
-      <h2>オープンチャットに報告しよう</h2>
-    </div>
-    <div class="card">
-      <ul>
-        <li>撮影した<strong>タイムラプス動画</strong>をチャットに投稿</li>
-        <li>取り組んだ内容も一緒に書く</li>
-      </ul>
-      <div class="example">
-        <div class="label">投稿例</div>
-        数学ワーク p.20〜25、英語単語50個<br>
-        理科プリント2枚
+      <!-- STEP3 -->
+      <div class="step">
+        <div class="step-top">
+          <div class="badge">3</div>
+          <h2>オープンチャットに報告しよう</h2>
+        </div>
+        <ul>
+          <li>撮影した<strong>タイムラプス動画</strong>をチャットに投稿</li>
+          <li>取り組んだ内容も一緒に書く</li>
+        </ul>
+        <div class="example">
+          <span class="l">投稿例</span><br>
+          数学ワーク p.20〜25、英語単語50個<br>
+          理科プリント2枚
+        </div>
       </div>
-    </div>
+    </section>
+
+    <!-- 参加CTA -->
+    <section class="cta">
+      <h2>📲 参加方法</h2>
+      <p>LINEオープンチャット「<strong>個別指導塾SSG</strong>」に参加してください。<br>保護者の方も匿名で参加いただけます。</p>
+      <a class="btn" href="https://line.me/ti/g2/NjW_91Vp6nfyEA7gEz6yWif9komqdbtjAULN0g?utm_source=invitation&utm_medium=link_copy&utm_campaign=default">
+        🔗 オープンチャットに参加する
+      </a>
+      <div class="name-rule">
+        <span>⚠️ 生徒は必ず <b>本名（名前）</b> で参加してください</span>
+      </div>
+    </section>
+
+    <footer>
+      <strong>個別指導塾 SSG（新河岸）</strong>
+      ご不明な点は塾までお気軽にお問い合わせください
+    </footer>
+
   </div>
-
-  <hr>
-
-  <!-- 参加方法 -->
-  <div class="join-box">
-    <h2>📲 参加方法</h2>
-    <p>LINEオープンチャット「<strong>個別指導塾SSG</strong>」に参加してください。<br>保護者の方も匿名で参加いただけます。</p>
-    <a href="https://line.me/ti/g2/NjW_91Vp6nfyEA7gEz6yWif9komqdbtjAULN0g?utm_source=invitation&utm_medium=link_copy&utm_campaign=default"
-       style="display:inline-block; background:#06c755; color:#fff; font-weight:bold; font-size:15px; padding:12px 28px; border-radius:30px; text-decoration:none; margin-top:12px; margin-bottom:4px;">
-      🔗 オープンチャットに参加する
-    </a>
-    <div class="name-rule">
-      ⚠ 生徒は必ず<strong>本名（名前）</strong>で参加してください
-    </div>
-  </div>
-
-  <footer>
-    <strong>個別指導塾 SSG（新河岸）</strong>
-    ご不明な点は塾までお気軽にお問い合わせください
-  </footer>
-
 </body>
 </html>
